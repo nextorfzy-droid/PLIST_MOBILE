@@ -1,6 +1,8 @@
 // Workspace tabs, responsive device mode and VoiceControlCommands helper.
 (() => {
   const frame = document.getElementById('tagFrame');
+  // Explicitly load the TAG document; an iframe without src renders as a blank panel.
+  if (frame && !frame.getAttribute('src')) frame.src = 'pages/tag.html';
   const modeButton = document.getElementById('deviceModeToggle');
   const modes = ['auto', 'mobile', 'pc'];
   let mode = 'auto';
