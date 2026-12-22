@@ -413,3 +413,48 @@
     .export-btns{ justify-content:flex-end; }
   }
 
+
+
+/* Luxury typography + device modes inherited from the parent workspace. */
+:root{--sans:'Manrope',ui-sans-serif,system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--display:'Playfair Display',Georgia,serif;--bg:#07111f;--surface:#0e1d31;--surface-2:#142943;--line:rgba(163,190,225,.16);--line-2:rgba(198,168,117,.48);--text:#edf3fb;--muted:#aab9ce;--dim:#8293aa;--accent:#c6a875}
+body{background:#07111f;color:var(--text);font-family:var(--sans)}
+h1,.tag{font-family:var(--display);letter-spacing:.08em}
+.app{max-width:1100px}
+.head p,.section-label,.frame-cap{font-family:var(--sans);color:#aebed2}
+.logo{color:#dfc89e;border-color:var(--line);background:#102139}
+.badge{color:#d7c29b;border-color:rgba(198,168,117,.3);background:#102139}
+.frame{border-color:rgba(198,168,117,.26)}
+.drop{background:#0e1d31;border-color:rgba(198,168,117,.34);color:#edf3fb}
+.drop:hover,.drop.drag{background:#142943;border-color:#c6a875}
+.drop-sub{color:#aab9ce}
+.list .row,.row{background:#0e1d31;border-color:var(--line)}
+input.name,input.ext{background:#091525;color:#edf3fb;border-color:var(--line)}
+.meta{color:#aab9ce}.btn{border-color:var(--line);color:#edf3fb;background:#14243a}.btn:hover{background:#1c3552;border-color:rgba(198,168,117,.5)}
+.btn.solid{background:#315579;border-color:#58789a;color:#fff}.btn.ghost{color:#c1ccda}
+.empty-export{border-color:var(--line);color:#aab9ce;background:#0e1d31}
+.export-panel{background:#0e1d31;border-color:var(--line)}
+html[data-device-mode="mobile"] body{padding:14px 10px 24px;min-height:100dvh;align-items:stretch;justify-content:flex-start}
+html[data-device-mode="mobile"] .app{width:100%;max-width:none}
+html[data-device-mode="mobile"] .head{flex-direction:row;align-items:center;gap:8px;margin-bottom:12px}
+html[data-device-mode="mobile"] h1{font-size:15px;letter-spacing:.02em}
+html[data-device-mode="mobile"] .head p{font-size:10px;line-height:1.35}
+html[data-device-mode="mobile"] .badge{font-size:10px;white-space:nowrap}
+html[data-device-mode="mobile"] .frame-wrap{margin-bottom:14px}
+html[data-device-mode="mobile"] .frame{aspect-ratio:16/5.8;border-radius:11px}
+html[data-device-mode="mobile"] .tag{font-size:30px;letter-spacing:.24em}
+html[data-device-mode="mobile"] .section-label{margin:14px 0 7px;font-size:10px;letter-spacing:.15em}
+html[data-device-mode="mobile"] .drop{min-height:140px;padding:18px 12px;gap:8px;border-radius:12px}
+html[data-device-mode="mobile"] .drop-title{font-size:13px;text-align:center}
+html[data-device-mode="mobile"] .drop-sub{font-size:10px;text-align:center;line-height:1.5}
+html[data-device-mode="mobile"] .row{grid-template-columns:32px minmax(0,1fr) 38px 38px;gap:8px;padding:10px}
+html[data-device-mode="mobile"] .fname{gap:5px}
+html[data-device-mode="mobile"] .fname .name{min-width:0;font-size:12px}
+html[data-device-mode="mobile"] .fname .ext{flex:0 0 56px;width:56px;font-size:12px}
+html[data-device-mode="mobile"] .ico{width:36px;height:36px}
+html[data-device-mode="mobile"] .export-panel{flex-direction:column;align-items:stretch;gap:12px;padding:13px}
+html[data-device-mode="mobile"] .export-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+html[data-device-mode="mobile"] .export-btns .btn{min-height:42px;justify-content:center}
+html[data-device-mode="mobile"] .export-btns .solid{grid-column:1/-1}
+html[data-device-mode="mobile"] .empty-export{font-size:11px;line-height:1.5}
+html[data-device-mode="pc"] body{padding:28px 18px 44px}
+html[data-device-mode="pc"] .app{max-width:1100px}
