@@ -6,11 +6,19 @@
 <!-- This site is hosted on Netlify. Anyone can build and deploy a site
      like this one for free: https://netlify.new/?utm_campaign=loops&utm_source=ai-legible&utm_medium=owned&utm_content=comment&utm_id=96356179-8fbf-458e-90df-9397360c6ac4
      Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
-    <title>PLIST + TAG Workspace</title>
+    <title>PLIST + TAG · Studio</title>
+    <meta name="theme-color" content="#091426">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/css/main.css">
 
 </head>
 <body>
+<button class="device-mode-toggle" id="deviceModeToggle" type="button" aria-label="Chuyển chế độ thiết bị" title="Chạm để chuyển Auto → Mobile → PC">
+  <span class="device-mode-icon" aria-hidden="true">▣</span>
+  <span class="device-mode-label">AUTO</span>
+</button>
 
 <!-- Video nền chuyển động -->
 <video autoplay loop muted playsinline id="bgVideo">
@@ -48,7 +56,7 @@
 <section class="tab-panel active" id="panelPlist" role="tabpanel" aria-labelledby="tabPlist">
 <div class="window">
     <div class="toolbar">
-        <button class="btn" onclick="document.getElementById('fileInput').click()">▣ Mở File Plist / Mobileconfig</button>
+        <button class="btn" onclick="document.getElementById('fileInput').click()">▣ Mở / Nhập Plist / Mobileconfig</button>
         <button class="btn btn-danger" style="background: rgba(231, 76, 60, 0.2); color: #c0392b; border-color: rgba(231, 76, 60, 0.4);" onclick="document.getElementById('unsignFileInput').click()">◇ Gỡ Chữ Ký (Unsign)</button>
         
         <button class="btn" style="background: rgba(0, 122, 255, 0.15); color: #007aff; border-color: rgba(0, 122, 255, 0.3);" onclick="document.getElementById('xmlInsertFileInput').click()">⇩ Nạp & Chèn XML/Plist/Text</button>
@@ -60,6 +68,7 @@
         <button class="btn btn-success" onclick="toggleSelectedInlinePreview()">◉ Bật/Tắt XML Dưới Mục Đã Chọn</button>
         <button class="btn" onclick="exportFile()">⇧ Xuất Toàn Bộ File</button>
         <button class="btn btn-primary" type="button" onclick="addVoiceControlCommands()">⌘ Thêm VoiceControlCommands</button>
+        <button class="btn" type="button" onclick="document.getElementById('fileInput').click()">↥ Nhập Plist / VoiceControlCommands</button>
         <button class="btn btn-primary" onclick="exportSelectedOnly()">⇧ Xuất Mục Đã Chọn (.plist)</button>
         
         <span id="fileStatus" style="font-size: 11px; color: #e8f1ff; margin-left: auto; font-weight: 600;">Chưa nạp file</span>
