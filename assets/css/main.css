@@ -347,3 +347,93 @@ html[data-device-mode="pc"] .window{height:calc(100dvh - 160px)}
 html[data-device-mode="pc"] #panelTag{min-height:calc(100dvh - 160px)}
 html[data-device-mode="pc"] #tagFrame{height:calc(100dvh - 160px)}
 html[data-device-mode="mobile"] .workspace-tabs{margin-top:50px}
+
+
+/* ===== PC MODE: preserve the desktop workspace instead of inheriting mobile rules ===== */
+html[data-device-mode="pc"] body{
+  min-width:900px;
+  width:100%;
+  padding:16px;
+  align-items:flex-start;
+  overflow-x:auto;
+}
+html[data-device-mode="pc"] .workspace-tabs{
+  width:min(1440px, calc(100% - 0px));
+  margin:48px auto 12px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  padding:5px;
+}
+html[data-device-mode="pc"] .workspace-tab{
+  min-height:48px;
+  font-size:13px;
+  letter-spacing:.18em;
+}
+html[data-device-mode="pc"] .window{
+  width:min(1440px, 100%);
+  height:calc(100dvh - 150px);
+  min-height:640px;
+  margin:0 auto;
+  border-radius:18px;
+}
+html[data-device-mode="pc"] .toolbar{
+  display:flex;
+  flex-direction:row;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  padding:14px;
+}
+html[data-device-mode="pc"] .toolbar .btn{
+  flex:0 1 auto;
+  min-height:36px;
+  width:auto;
+  padding:8px 11px;
+  font-size:11px;
+  line-height:1.25;
+  white-space:nowrap;
+}
+html[data-device-mode="pc"] .toolbar #fileStatus{
+  width:auto;
+  margin-left:auto!important;
+  white-space:nowrap;
+}
+html[data-device-mode="pc"] .plist-video-card{
+  width:calc(100% - 28px);
+  height:166px;
+  margin:12px auto;
+}
+html[data-device-mode="pc"] .meta-container{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+  padding:12px 14px;
+}
+html[data-device-mode="pc"] .meta-group{min-width:0}
+html[data-device-mode="pc"] .meta-input,
+html[data-device-mode="pc"] .meta-select{width:100%;min-width:0}
+html[data-device-mode="pc"] .quick-add-box{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  margin:0 14px 12px;
+}
+html[data-device-mode="pc"] .main-container{
+  min-height:360px;
+}
+html[data-device-mode="pc"] #panelTag{
+  width:min(1440px,100%);
+  min-height:calc(100dvh - 150px);
+  margin:0 auto 20px;
+  border-radius:18px;
+}
+html[data-device-mode="pc"] #tagFrame{
+  display:block;
+  width:100%;
+  height:calc(100dvh - 150px);
+  min-height:640px;
+  border:0;
+}
+/* On narrow screens, PC mode intentionally keeps a desktop-width canvas.
+   Users can pan/zoom it; AUTO or MOBILE remains the touch-optimized layout. */
