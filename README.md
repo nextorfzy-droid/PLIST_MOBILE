@@ -30,3 +30,10 @@ The helper inserts a `VoiceControlCommands` Dictionary into the plist tree. Exis
 - The background video uses the supplied Catbox URL and needs network access.
 - Google Fonts are optional; local system fallbacks are defined.
 - No backend or API key is required.
+
+
+## Bản vá PC mode và TAG
+- `index.html` khai báo trực tiếp `pages/tag.html` cho iframe TAG.
+- `assets/js/workspace.js` có fallback gán src để tránh panel TAG trống.
+- `assets/css/main.css` bổ sung layout PC riêng: toolbar ngang nhiều hàng, metadata 4 cột, khung workspace rộng.
+- AUTO/MOBILE tiếp tục dùng bố cục responsive riêng.
