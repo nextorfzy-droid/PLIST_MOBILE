@@ -1,0 +1,1 @@
+(()=>{const frame=document.getElementById("toolFrame");const tabs=[...document.querySelectorAll(".tab")];tabs.forEach(tab=>tab.addEventListener("click",()=>{tabs.forEach(t=>t.classList.toggle("active",t===tab));frame.src=tab.dataset.page;frame.title=tab.textContent.trim()+" editor";}));})();
