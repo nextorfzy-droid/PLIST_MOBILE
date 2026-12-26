@@ -166,6 +166,11 @@
             originalExtension = file.name.substring(lastDotIndex + 1);
         }
 
+        if (file.size > 100 * 1024 * 1024 && !confirm('Tệp lớn hơn 100 MB. Trình duyệt trên máy yếu có thể thiếu RAM hoặc bị treo khi phân tích XML. Bạn vẫn muốn thử mở?')) return;
+        if (file.size > 25 * 1024 * 1024) {
+            const proceed = confirm(`Tệp có kích thước ${fileSizeMB} MB. Để giảm lag, chỉ 80 dòng đầu mỗi nhánh được hiển thị; các phần còn lại tải khi bạn bấm nút. Tiếp tục?`);
+            if (!proceed) return;
+        }
         const reader = new FileReader();
         reader.onload = (evt) => {
             setTimeout(() => { 
@@ -729,8 +734,12 @@
 
                 const txtPreview = document.createElement('div');
                 txtPreview.className = 'text-preview-trunc';
-                txtPreview.innerText = (node.value || "").substring(0, 100) + ((node.value && node.value.length > 100) ? "..." : "");
+                txtPreview.innerText = (node.value || "").substring(0, 48) + ((node.value && node.value.length > 48) ? "…  [Bấm để xem toàn bộ]" : "");
+                txtPreview.title = 'Bấm để xem và chỉnh sửa toàn bộ nội dung';
+                txtPreview.setAttribute('role','button');
+                txtPreview.tabIndex = 0;
                 txtPreview.onclick = () => openTextEditModal(currentPathStr);
+                txtPreview.onkeydown = (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openTextEditModal(currentPathStr); } };
                 valWrapper.appendChild(txtPreview);
 
                 const btnPlist = document.createElement('button');
